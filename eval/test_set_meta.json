@@ -1,0 +1,22 @@
+{
+  "created": "2026-12-02",
+  "total": 80,
+  "by_type": {
+    "factual": 40,
+    "explain": 20,
+    "multi_section": 10,
+    "out_of_syllabus": 10
+  },
+  "by_source": {
+    "generated": 68,
+    "ai_review_added": 2,
+    "ai_written": 10
+  },
+  "drafts_reviewed": 119,
+  "drafts_dropped": 39,
+  "generated_kept_that_needed_edits_pct": 50.0,
+  "generator_model": "gemini-3.8-flash",
+  "judge_model": "gemini-3.8-flash",
+  "review": "rule checks + LLM judge, then AI-assisted review (Claude) with flagged rows for a human",
+  "human_spot_check_done": false
+}
