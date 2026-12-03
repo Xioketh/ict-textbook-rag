@@ -1,2 +1,0 @@
-label,run_id,created,test_set_sha,strategy,top_k,gen_model,prompt_version,ret_hit@1,ret_hit@3,ret_hit@5,ret_recall@5,ret_precision@5,ret_n_pages@5,ret_mrr,ret_hit@10,e2e_strict,judge_score,faithfulness,answer_relevancy,context_precision,context_recall,oos_refusal,false_refusal,cite_hit,latency_mean_s,prompt_tokens_per_q
-baseline,p4-baseline-fixed-500-o0-20261203-030711,2026-12-03T04:24:12+00:00,6b794fc91e7a,fixed-500-o0,5,gemini-3.8-flash,v1,0.6429,0.9286,0.9857,0.9952,0.0945,14.3143,0.8707,1.0,0.9375,0.9702,0.971,0.9179,0.8693,0.9833,1.0,0.0,0.9571,5.276,2734
