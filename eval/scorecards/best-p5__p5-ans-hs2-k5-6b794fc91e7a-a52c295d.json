@@ -1,0 +1,102 @@
+{
+ "label": "best-p5",
+ "run_id": "p5-ans-hs2-k5-6b794fc91e7a-a52c295d",
+ "created": "2026-12-03T12:24:20+00:00",
+ "config": {
+  "gen_model": "gemini-3.8-flash",
+  "embed_model": "gemini-embedding-2",
+  "embed_dim": 768,
+  "chunk_strategy": "headsent2",
+  "chunk_tokens": 150,
+  "chunk_overlap": 0,
+  "top_k": 5,
+  "prompt_version": "v1",
+  "output_mode": "json_mode",
+  "embed_title": "section",
+  "retriever": "vector"
+ },
+ "strategy": "headsent2-150-o0-tsection",
+ "test_set": {
+  "sha": "6b794fc91e7a",
+  "n": 80,
+  "human_spot_check_done": false
+ },
+ "files": {
+  "retrieval": "headsent2-150-title",
+  "answers": "p5-ans-hs2-k5-6b794fc91e7a-a52c295d.jsonl",
+  "judge": "p5-ans-hs2-k5-6b794fc91e7a-a52c295d.judge.jsonl",
+  "ragas": "p5-ans-hs2-k5-6b794fc91e7a-a52c295d.ragas.jsonl"
+ },
+ "evaluators": {
+  "judge_model": "gemini-3.8-flash",
+  "judge_version": "judge-v1",
+  "key_facts_version": "kf-v1",
+  "ragas_setup": "ragas-0.4.4-v1",
+  "ragas_model": "gemini-3.8-flash"
+ },
+ "retrieval": {
+  "hit@1": 0.7571,
+  "hit@3": 0.9714,
+  "hit@5": 0.9714,
+  "recall@5": 0.9881,
+  "precision@5": 0.2214,
+  "n_pages@5": 6.2714,
+  "mrr": 0.9476,
+  "hit@10": 1.0
+ },
+ "answers": {
+  "e2e_correct_strict": 0.9375,
+  "e2e_correct_or_partial": 1.0,
+  "judge_score_mean": 0.9774,
+  "by_type_correct": {
+   "explain": 0.9,
+   "factual": 1.0,
+   "multi_section": 0.7
+  }
+ },
+ "guardrails": {
+  "oos_refusal_rate": 1.0,
+  "oos_exact_wording": 1.0,
+  "false_refusal_rate": 0.0
+ },
+ "citations": {
+  "cite_hit": 0.9571,
+  "cite_precision": 0.9476,
+  "bad_citations_total": 0,
+  "format_drift": 0.1143
+ },
+ "ragas": {
+  "faithfulness": 0.99,
+  "answer_relevancy": 0.9178,
+  "context_precision": 0.9375,
+  "context_recall": 0.9893
+ },
+ "cost": {
+  "gen_latency_mean_s": 4.2291,
+  "gen_latency_p90_s": 6.25,
+  "prompt_tokens_per_q": 1182,
+  "thinking_tokens_per_q": 280
+ },
+ "failures": {
+  "E-09": {
+   "category": "judge_strict",
+   "detail": "'starts at 1' implied, not stated (Phase 4)"
+  },
+  "E-18": {
+   "category": "rubric",
+   "detail": "key fact 2 'before GUIs' is padding (Phase 4)"
+  },
+  "M-02": {
+   "category": "retrieval",
+   "detail": "/\\bBrain\\b/ is NOT in the top-5 context"
+  },
+  "M-03": {
+   "category": "retrieval",
+   "detail": "/temporar/ is NOT in the top-5 context"
+  },
+  "M-05": {
+   "category": "generation",
+   "detail": "/electricity/ IS in the top-5 context"
+  }
+ }
+}
