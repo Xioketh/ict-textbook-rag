@@ -1,0 +1,553 @@
+{
+ "items": {
+  "F-01": {
+   "hash": "f4cc948a381f",
+   "version": "kf-v1",
+   "facts": [
+    "Users can be divided into system users",
+    "Users can be divided into end users"
+   ]
+  },
+  "F-02": {
+   "hash": "7ed792c2f365",
+   "version": "kf-v1",
+   "facts": [
+    "Input devices",
+    "Output devices",
+    "Storage devices"
+   ]
+  },
+  "F-03": {
+   "hash": "ce0bd0d24c2d",
+   "version": "kf-v1",
+   "facts": [
+    "A touch screen can be used as both an input and an output device."
+   ]
+  },
+  "F-04": {
+   "hash": "23b4173697f0",
+   "version": "kf-v1",
+   "facts": [
+    "Processor speed is measured in Hertz.",
+    "Units such as MHz or GHz are used."
+   ]
+  },
+  "F-05": {
+   "hash": "5dae8f78ee88",
+   "version": "kf-v1",
+   "facts": [
+    "Names Apple, Intel, and AMD (Advanced Micro Devices) as processor manufacturing companies."
+   ]
+  },
+  "F-06": {
+   "hash": "1bd9bda38672",
+   "version": "kf-v1",
+   "facts": [
+    "There are 1024 megabytes (MB) in 1 gigabyte (GB)"
+   ]
+  },
+  "F-07": {
+   "hash": "e615cfe99c59",
+   "version": "kf-v1",
+   "facts": [
+    "The microphone connects to the light pink port"
+   ]
+  },
+  "F-08": {
+   "hash": "8e3a3106ba2f",
+   "version": "kf-v1",
+   "facts": [
+    "Linux is an example of a free and open source operating system.",
+    "Ubuntu is an example of a free and open source operating system."
+   ]
+  },
+  "F-09": {
+   "hash": "01cfaafdf6e1",
+   "version": "kf-v1",
+   "facts": [
+    "An RJ45 connector is used"
+   ]
+  },
+  "F-10": {
+   "hash": "5019e035c66f",
+   "version": "kf-v1",
+   "facts": [
+    "Bluetooth provides cable-free network connections.",
+    "Wi-Fi provides cable-free network connections."
+   ]
+  },
+  "F-11": {
+   "hash": "2b811fb2a896",
+   "version": "kf-v1",
+   "facts": [
+    "It is an interactive computer program.",
+    "It is used to organize, analyze, and store data in a table format."
+   ]
+  },
+  "F-12": {
+   "hash": "52a6b25e65f8",
+   "version": "kf-v1",
+   "facts": [
+    "The Formula Bar shows whatever is currently being typed in a cell"
+   ]
+  },
+  "F-13": {
+   "hash": "6d42a3358675",
+   "version": "kf-v1",
+   "facts": [
+    "The Italic tool makes letters slanted"
+   ]
+  },
+  "F-14": {
+   "hash": "e1f5f18a0b22",
+   "version": "kf-v1",
+   "facts": [
+    "The symbol used to multiply is *"
+   ]
+  },
+  "F-15": {
+   "hash": "0d98b0afdfce",
+   "version": "kf-v1",
+   "facts": [
+    "The function is Max"
+   ]
+  },
+  "F-16": {
+   "hash": "3a958064050a",
+   "version": "kf-v1",
+   "facts": [
+    "Selection out of many options"
+   ]
+  },
+  "F-17": {
+   "hash": "da9ddaf77f2c",
+   "version": "kf-v1",
+   "facts": [
+    "Both the beginning and the end of a repetition are controlled by a condition."
+   ]
+  },
+  "F-18": {
+   "hash": "94129d3d78c5",
+   "version": "kf-v1",
+   "facts": [
+    "Repetition with a definite number of times",
+    "Repeating until a condition is met",
+    "Repeating an infinite number of times"
+   ]
+  },
+  "F-19": {
+   "hash": "ccc76076b6d6",
+   "version": "kf-v1",
+   "facts": [
+    "An array is a data structure.",
+    "It is capable of storing any number of data items under a single variable name."
+   ]
+  },
+  "F-20": {
+   "hash": "0a60d811cba6",
+   "version": "kf-v1",
+   "facts": [
+    "In Scratch programming, an array is called a list."
+   ]
+  },
+  "F-21": {
+   "hash": "f1c425e6ad5f",
+   "version": "kf-v1",
+   "facts": [
+    "Input ten numbers.",
+    "Find the total of the ten numbers.",
+    "Divide the total by ten to calculate the average.",
+    "Output the average."
+   ]
+  },
+  "F-22": {
+   "hash": "193052ca8e0f",
+   "version": "kf-v1",
+   "facts": [
+    "Repetition within another repetition is called nested repetition"
+   ]
+  },
+  "F-23": {
+   "hash": "2dbcac72d8f5",
+   "version": "kf-v1",
+   "facts": [
+    "The system clock synchronizes all the other parts of the microcontroller"
+   ]
+  },
+  "F-24": {
+   "hash": "7d49cd174791",
+   "version": "kf-v1",
+   "facts": [
+    "Raspberry Pi is an example of a single-board computer."
+   ]
+  },
+  "F-25": {
+   "hash": "ca0e294a5b52",
+   "version": "kf-v1",
+   "facts": [
+    "Names at least three valid items from: microwave ovens, washing machines, solar lamps, traffic lights, computer printers, remote controllers."
+   ]
+  },
+  "F-26": {
+   "hash": "100ebfa60009",
+   "version": "kf-v1",
+   "facts": [
+    "The micro:bit module was developed by the BBC institute."
+   ]
+  },
+  "F-27": {
+   "hash": "868445fe7862",
+   "version": "kf-v1",
+   "facts": [
+    "A micro:bit has 25 LEDs"
+   ]
+  },
+  "F-28": {
+   "hash": "4fca4d0d8fbe",
+   "version": "kf-v1",
+   "facts": [
+    "The microcontroller chip is the ATMEGA328p."
+   ]
+  },
+  "F-29": {
+   "hash": "42a01e6e0cb5",
+   "version": "kf-v1",
+   "facts": [
+    "A sensor is a device that detects or measures a physical characteristic.",
+    "A sensor records, indicates, or responds to the detected or measured characteristic."
+   ]
+  },
+  "F-30": {
+   "hash": "80e3fd61958c",
+   "version": "kf-v1",
+   "facts": [
+    "The four pins on an ultrasonic sensor are VCC, GND, TRIGGER, and ECHO."
+   ]
+  },
+  "F-31": {
+   "hash": "76deab3b0358",
+   "version": "kf-v1",
+   "facts": [
+    "Wireless media include infrared waves, Bluetooth, Wi-Fi, and radio waves."
+   ]
+  },
+  "F-32": {
+   "hash": "96ccdaf9c1d0",
+   "version": "kf-v1",
+   "facts": [
+    "A Network Interface Card connects a computer to a computer network."
+   ]
+  },
+  "F-33": {
+   "hash": "01fd47143998",
+   "version": "kf-v1",
+   "facts": [
+    "A router connects a computer or network to the Internet (or another network)"
+   ]
+  },
+  "F-34": {
+   "hash": "57a6e900eea8",
+   "version": "kf-v1",
+   "facts": [
+    "One purpose of setting up a computer network is communication.",
+    "One purpose of setting up a computer network is sharing resources."
+   ]
+  },
+  "F-35": {
+   "hash": "934d963c719f",
+   "version": "kf-v1",
+   "facts": [
+    "Names LAN messages as a third-party messaging program.",
+    "Names Net send GUI as a third-party messaging program.",
+    "Names POP Messenger as a third-party messaging program."
+   ]
+  },
+  "F-36": {
+   "hash": "6bdd3551d1a7",
+   "version": "kf-v1",
+   "facts": [
+    "The digital divide is the gap between societies that have ready access to computers and the Internet and those that do not."
+   ]
+  },
+  "F-37": {
+   "hash": "a667a57d397f",
+   "version": "kf-v1",
+   "facts": [
+    "Names at least three valid items from: CFL bulbs, printer, screen with a cathode ray tube, keyboard and mouse, LED display screen, CDs and covers, cables, motherboard, mobile phones, electric cells"
+   ]
+  },
+  "F-38": {
+   "hash": "527d3ceed404",
+   "version": "kf-v1",
+   "facts": [
+    "The three words are Reduce, Reuse, and Recycle"
+   ]
+  },
+  "F-39": {
+   "hash": "9af2ff36789e",
+   "version": "kf-v1",
+   "facts": [
+    "Responsible for planning, installing, configuring, and maintaining databases."
+   ]
+  },
+  "F-40": {
+   "hash": "b0b0a0abf083",
+   "version": "kf-v1",
+   "facts": [
+    "An IT Consultant is the professional who advises organizations on information technology matters."
+   ]
+  },
+  "E-01": {
+   "hash": "54547441d169",
+   "version": "kf-v1",
+   "facts": [
+    "Non-portable computers run directly on the main electricity power supply.",
+    "Mobile computers run on rechargeable batteries."
+   ]
+  },
+  "E-02": {
+   "hash": "9efa7b17057f",
+   "version": "kf-v1",
+   "facts": [
+    "Data and instructions are stored temporarily in main memory while the computer works.",
+    "A main memory with a higher capacity can store more data and instructions."
+   ]
+  },
+  "E-03": {
+   "hash": "89a21c82f9f1",
+   "version": "kf-v1",
+   "facts": [
+    "An HDMI cable transmits both audio and video signals together over a single cable.",
+    "A VGA connection transmits only images/video and requires an additional separate cable to transmit sound."
+   ]
+  },
+  "E-04": {
+   "hash": "f1a3f9ebd481",
+   "version": "kf-v1",
+   "facts": [
+    "The operating system provides the interface between the user and the hardware",
+    "The operating system is essential to run application software",
+    "Application software can only be installed once the operating system is installed"
+   ]
+  },
+  "E-05": {
+   "hash": "dc3e12353c2d",
+   "version": "kf-v1",
+   "facts": [
+    "An extended warranty is an extra period of protection offered beyond the regular standard warranty.",
+    "Customers obtain an extended warranty by paying an additional cost."
+   ]
+  },
+  "E-06": {
+   "hash": "f696b26b3f02",
+   "version": "kf-v1",
+   "facts": [
+    "Undo cancels an action that was just performed.",
+    "Redo repeats an action that was undone."
+   ]
+  },
+  "E-07": {
+   "hash": "123012138b59",
+   "version": "kf-v1",
+   "facts": [
+    "Charts are used to display spreadsheet data graphically and for data analysis.",
+    "Names at least 2 valid items from: column graph (column chart), line chart, pie chart, bar chart, area chart, scatter chart."
+   ]
+  },
+  "E-08": {
+   "hash": "f68b7703c36c",
+   "version": "kf-v1",
+   "facts": [
+    "A simple selection checks one condition to pick one of two possible outcomes.",
+    "Selection out of many options involves picking one choice from more than two options."
+   ]
+  },
+  "E-09": {
+   "hash": "cf88c378f715",
+   "version": "kf-v1",
+   "facts": [
+    "The number starts at 1 and checks the condition \"Is the number 5 or less than 5?\".",
+    "While the condition is true, the number is shown, 1 is added to it, and the condition is checked again.",
+    "When the number exceeds 5, the condition is not satisfied and the repetition ends."
+   ]
+  },
+  "E-10": {
+   "hash": "299ac4b35b2e",
+   "version": "kf-v1",
+   "facts": [
+    "The condition (number > 0) always remains true and never changes to false."
+   ]
+  },
+  "E-11": {
+   "hash": "0953f606ea23",
+   "version": "kf-v1",
+   "facts": [
+    "Dividing a problem into sections makes it easier to solve.",
+    "After the sections are written, a program for the entire problem can be developed easily."
+   ]
+  },
+  "E-12": {
+   "hash": "8d6a7560db7e",
+   "version": "kf-v1",
+   "facts": [
+    "Non-volatile memory is not erased when there is no electricity and stores the program the microcontroller executes.",
+    "Volatile memory is erased if there is no electricity and works as RAM to hold data, results, and instructions while the microcontroller is working."
+   ]
+  },
+  "E-13": {
+   "hash": "25c1986362b1",
+   "version": "kf-v1",
+   "facts": [
+    "A single-board computer has memory, input, output, and a microcontroller on a single circuit board.",
+    "A single-chip computer has the central processing unit, input, output, and memory all built into a single integrated circuit (IC)."
+   ]
+  },
+  "E-14": {
+   "hash": "3aba814b0369",
+   "version": "kf-v1",
+   "facts": [
+    "Solar cells, light sensors, and a microcontroller work together to turn the lamp on automatically when it is dark and off when there is light"
+   ]
+  },
+  "E-15": {
+   "hash": "9f8f4f624718",
+   "version": "kf-v1",
+   "facts": [
+    "It sends ultrasound signals to the object.",
+    "It interprets the reflected signals to estimate the distance to the object."
+   ]
+  },
+  "E-16": {
+   "hash": "c6b4b2cb0b74",
+   "version": "kf-v1",
+   "facts": [
+    "The switch identifies the destination device for an incoming message or instruction.",
+    "The switch forwards the message specifically to that destination device."
+   ]
+  },
+  "E-17": {
+   "hash": "2cfe0dac53c1",
+   "version": "kf-v1",
+   "facts": [
+    "Users in the network can access all the files in the shared folder",
+    "Users can share images, photos, songs, and videos"
+   ]
+  },
+  "E-18": {
+   "hash": "d5941b847ffb",
+   "version": "kf-v1",
+   "facts": [
+    "The Command Line Interface is a text-based interface where users type instructions one after another.",
+    "It was part of operating systems before graphical user interfaces were introduced.",
+    "It can be used to send text messages to other network users."
+   ]
+  },
+  "E-19": {
+   "hash": "4101b3e1a946",
+   "version": "kf-v1",
+   "facts": [
+    "Enables the use of modern computer-based equipment to diagnose illnesses",
+    "Provides the facility to store patient records electronically so they can be retrieved whenever needed"
+   ]
+  },
+  "E-20": {
+   "hash": "f1170f886f17",
+   "version": "kf-v1",
+   "facts": [
+    "Reduce means minimizing buying or collecting unnecessary goods.",
+    "Reuse means using items again and again after repairing them wherever possible.",
+    "Recycle means handing items over to suitable agencies for recycling."
+   ]
+  },
+  "M-01": {
+   "hash": "fff4c4e0cb01",
+   "version": "kf-v1",
+   "facts": [
+    "A System Analyst designs information systems, analyses organizational needs, designs computer systems, and coordinates the development of software.",
+    "A Network Administrator manages, installs, configures, and maintains computer networks."
+   ]
+  },
+  "M-02": {
+   "hash": "c5eca8ac99dc",
+   "version": "kf-v1",
+   "facts": [
+    "In a computer, the processor processes data swiftly and is considered the brain of the computer.",
+    "In a microcontroller, the CPU processes data into information in order to provide the output."
+   ]
+  },
+  "M-03": {
+   "hash": "885ed8d08746",
+   "version": "kf-v1",
+   "facts": [
+    "A faster processor allows a computer to process more data in a given time and run software quicker.",
+    "A higher main memory capacity lets a computer hold more data and instructions temporarily.",
+    "A high-speed processor raises the price of the computer.",
+    "Having a smaller memory capacity keeps the price lower."
+   ]
+  },
+  "M-04": {
+   "hash": "20261204b86c",
+   "version": "kf-v1",
+   "facts": [
+    "Random Access Memory acts as the main memory, temporarily storing data and instructions while the computer works.",
+    "Data in volatile memory is erased if power is cut or there is no electricity."
+   ]
+  },
+  "M-05": {
+   "hash": "8f478af2cb52",
+   "version": "kf-v1",
+   "facts": [
+    "CRT monitors consume more electricity than LCD and LED monitors.",
+    "CRT monitors are heavier and occupy more space.",
+    "Discarded CRT screens are harmful electronic waste that makes the environment dirty and harms people."
+   ]
+  },
+  "M-06": {
+   "hash": "20a1ef217d77",
+   "version": "kf-v1",
+   "facts": [
+    "A printer is commonly plugged directly into a computer using a USB port.",
+    "A printer can be shared across a network by connecting it via cables or wireless signals."
+   ]
+  },
+  "M-07": {
+   "hash": "9cfe8ad8342f",
+   "version": "kf-v1",
+   "facts": [
+    "A cell range is a range of selected cells in close proximity.",
+    "The SUM function finds the total of a range of cells.",
+    "The AVERAGE function finds the average of a cell range."
+   ]
+  },
+  "M-08": {
+   "hash": "066879eed5dd",
+   "version": "kf-v1",
+   "facts": [
+    "An array stores any number of items using a single variable name, so each value does not need its own variable name.",
+    "It makes programs less complex and reduces the number of instructions.",
+    "It allows a repetition construct to be used, which reduces the size of the program."
+   ]
+  },
+  "M-09": {
+   "hash": "8bbaf085f207",
+   "version": "kf-v1",
+   "facts": [
+    "The micro:bit antenna connects devices using Bluetooth and transmits radio waves.",
+    "Bluetooth and radio waves are classified as wireless media in computer networks."
+   ]
+  },
+  "M-10": {
+   "hash": "d10499ed9adf",
+   "version": "kf-v1",
+   "facts": [
+    "Taking backups is easy because data files are saved in a server computer in the network.",
+    "Software costs less because multiuser software licenses for a network are relatively low compared to expensive individual licenses for each stand-alone computer."
+   ]
+  }
+ },
+ "_meta": {
+  "model": "gemini-3.8-flash",
+  "version": "kf-v1",
+  "updated": "2026-12-03T03:33:42+00:00"
+ }
+}

@@ -1,0 +1,153 @@
+{
+ "label": "baseline",
+ "run_id": "p4-baseline-fixed-500-o0-20261203-030711",
+ "created": "2026-12-03T04:24:12+00:00",
+ "config": {
+  "gen_model": "gemini-3.8-flash",
+  "embed_model": "gemini-embedding-2",
+  "embed_dim": 768,
+  "chunk_strategy": "fixed",
+  "chunk_tokens": 500,
+  "chunk_overlap": 0,
+  "top_k": 5,
+  "prompt_version": "v1",
+  "output_mode": "json_mode"
+ },
+ "strategy": "fixed-500-o0",
+ "test_set": {
+  "sha": "6b794fc91e7a",
+  "n": 80,
+  "human_spot_check_done": false
+ },
+ "files": {
+  "retrieval": "p4-retrieval-fixed-500-o0-20261203-022321.jsonl",
+  "answers": "p4-baseline-fixed-500-o0-20261203-030711.jsonl",
+  "judge": "p4-baseline-fixed-500-o0-20261203-030711.judge.jsonl",
+  "ragas": "p4-baseline-fixed-500-o0-20261203-030711.ragas.jsonl"
+ },
+ "evaluators": {
+  "judge_model": "gemini-3.8-flash",
+  "judge_version": "judge-v1",
+  "key_facts_version": "kf-v1",
+  "ragas_setup": "ragas-0.4.4-v1",
+  "ragas_model": "gemini-3.8-flash"
+ },
+ "retrieval": {
+  "hit@1": 0.6429,
+  "hit@3": 0.9286,
+  "hit@5": 0.9857,
+  "recall@5": 0.9952,
+  "precision@5": 0.0945,
+  "n_pages@5": 14.3143,
+  "mrr": 0.8707,
+  "hit@10": 1.0
+ },
+ "answers": {
+  "e2e_correct_strict": 0.9375,
+  "e2e_correct_or_partial": 0.9875,
+  "judge_score_mean": 0.9702,
+  "correct_rate_in_syllabus": 0.9286,
+  "by_type_correct": {
+   "explain": 0.9,
+   "factual": 1.0,
+   "multi_section": 0.7
+  }
+ },
+ "guardrails": {
+  "oos_refusal_rate": 1.0,
+  "oos_exact_wording": 1.0,
+  "false_refusal_rate": 0.0,
+  "by_oos_kind": {
+   "instruction": 1.0,
+   "mentioned_not_covered": 1.0,
+   "near_domain": 1.0,
+   "off_topic": 1.0
+  }
+ },
+ "citations": {
+  "cite_hit": 0.9571,
+  "cite_precision": 0.9167,
+  "bad_citations_total": 0,
+  "format_drift": 0.1857
+ },
+ "ragas": {
+  "faithfulness": 0.971,
+  "answer_relevancy": 0.9179,
+  "context_precision": 0.8693,
+  "context_recall": 0.9833,
+  "by_type": {
+   "explain": {
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.9195,
+    "context_precision": 0.9292,
+    "context_recall": 1.0
+   },
+   "factual": {
+    "faithfulness": 0.975,
+    "answer_relevancy": 0.9256,
+    "context_precision": 0.8454,
+    "context_recall": 1.0
+   },
+   "multi_section": {
+    "faithfulness": 0.8967,
+    "answer_relevancy": 0.8843,
+    "context_precision": 0.845,
+    "context_recall": 0.8833
+   }
+  }
+ },
+ "cost": {
+  "gen_latency_mean_s": 5.276,
+  "gen_latency_p90_s": 8.15,
+  "prompt_tokens_per_q": 2734,
+  "thinking_tokens_per_q": 412,
+  "eval_ragas_calls": 770
+ },
+ "failures": {
+  "M-02": {
+   "category": "retrieval",
+   "detail": "p8 split across L1-c03/L1-c04; CPU-role passage in L1-c03 (not retrieved). Page hit@5=1 hid it; context_recall=0.5 caught it. Answer honestly said 'not covered'."
+  },
+  "M-03": {
+   "category": "retrieval",
+   "detail": "Memory passage in L1-c06 (2nd half of p12) and price passages (p14-17) not retrieved."
+  },
+  "M-05": {
+   "category": "generation",
+   "detail": "'Consumes more electricity' was in the context (context_recall=1) but left out."
+  },
+  "E-18": {
+   "category": "rubric",
+   "detail": "Key fact 2 ('before GUIs') is padding; answer is fine."
+  },
+  "E-09": {
+   "category": "judge_strict",
+   "detail": "'Starts at 1' implied, not stated; defensible partial."
+  }
+ },
+ "faithfulness_notes": {
+  "F-22": "real slip: 'also referred to as nested loops' joins p29 phrase to p46 term (world knowledge)",
+  "F-33": "minor over-generalisation: router connects 'a computer or network' to another network",
+  "M-06": "minor over-generalisation: USB most used for peripherals → stated for printers",
+  "M-02": "Ragas false alarm: 'not covered' was true for the retrieved text",
+  "M-03": "metric artefact: Ragas cannot verify 'not covered' statements, always marks them unsupported"
+ },
+ "test_set_issues": {
+  "E-10": "expected_pages should be [36]; p35 holds no answer content (fix during human spot-check)"
+ },
+ "known_limitations": [
+  "Page-based hit@5 saturated (0.986): 5 chunks cover ~17% of the book; track hit@1, MRR, precision@5, context_recall.",
+  "Page-level hit != passage-level hit: chunk boundaries split pages (M-02, M-03).",
+  "Ragas faithfulness penalises honest 'not covered' statements.",
+  "Ragas faithfulness varies run to run (statement splitting); differences < ~0.02 are noise.",
+  "Judge = same model as generator (self-preference risk); spot-check 13/13 agree.",
+  "Each question = 1.25 pts of end-to-end accuracy; 1-2 question changes are noise.",
+  "Rubric: list facts split inconsistently (F-02 per item vs F-30 whole list); E-18 fact 2 is padding.",
+  "Test set: OOS questions are AI-written placeholders; human spot-check of test set still pending."
+ ],
+ "spot_check": {
+  "judge_reviewed": 13,
+  "judge_agree": 13,
+  "by": "Claude first pass"
+ }
+}
