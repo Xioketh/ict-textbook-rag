@@ -1,3 +1,5 @@
+import argparse
+from datetime import datetime
 import hashlib
 import json
 import re
@@ -56,10 +58,22 @@ def judge(q, answer):
     raise RuntimeError(f"{q['id']}: bad judge output")
 
 
+parser = argparse.ArgumentParser()
+parser.add_argument("--resume", type=Path, help="continue an unfinished run file")
+args = parser.parse_args()
+
 sha = hashlib.sha256(rag.SYSTEM_PROMPT.encode()).hexdigest()[:8]
-out_path = Path(f"eval/runs/eval-{sha}.jsonl")
+if args.resume:
+    if not args.resume.exists():
+        parser.error(f"file not found: {args.resume}")
+    if f"eval-{sha}-" not in args.resume.name:
+        parser.error("this run file was made with a different prompt")
+    out_path = args.resume
+else:
+    out_path = Path(f"eval/runs/eval-{sha}-{datetime.now():%Y%m%d-%H%M%S}.jsonl")
 out_path.parent.mkdir(exist_ok=True)
 done = {r["id"]: r for r in jsonl(out_path)} if out_path.exists() else {}
+print(f"Run file: {out_path}")
 
 items = [("golden", q) for q in jsonl("eval/test_set.jsonl")]
 items += [("dev", q) for q in jsonl("eval/guardrail_dev.jsonl")]
