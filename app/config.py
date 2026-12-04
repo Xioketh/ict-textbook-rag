@@ -16,5 +16,9 @@ class Settings(BaseSettings):
     top_k: int = 5
     gate_threshold: float = 0.631
 
+    # all users together, per instance
+    rate_limit_per_minute: int = 10
+    rate_limit_per_day: int = 200
+
 
 settings = Settings()

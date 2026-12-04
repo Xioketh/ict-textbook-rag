@@ -28,7 +28,10 @@ if submitted and len(question.strip()) >= 2:
         with st.spinner("Thinking..."):
             r = requests.post(f"{API_URL}/ask", json={"question": question.strip()},
                               headers=auth_headers(), timeout=60)
-            r.raise_for_status()
+        if r.status_code == 429:
+            st.warning("Too many questions right now. Please try again later.")
+            st.stop()
+        r.raise_for_status()
     except (requests.RequestException, GoogleAuthError) as e:
         st.error(f"Could not get an answer: {e}")
     else:
