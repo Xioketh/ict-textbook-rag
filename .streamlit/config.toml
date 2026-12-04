@@ -1,3 +1,6 @@
+[client]
+toolbarMode = "minimal"
+
 [theme]
 base = "dark"
 primaryColor = "#6A55F5"
@@ -11,4 +14,4 @@ linkColor = "#A99DFF"
 font = "Nunito:https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap, sans-serif"
 headingFont = "Fredoka:https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&display=swap, sans-serif"
 baseRadius = "large"
-buttonRadius = "full"
+buttonRadius = "large"
