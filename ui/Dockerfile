@@ -7,6 +7,7 @@ COPY ui/requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 COPY ui ./ui
+COPY .streamlit/config.toml ./.streamlit/config.toml
 
 RUN useradd --create-home appuser
 USER appuser
