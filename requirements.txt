@@ -1,7 +1,0 @@
-fastapi
-uvicorn[standard]
-pydantic-settings
-google-genai
-psycopg[binary,pool]
-pgvector
-numpy
