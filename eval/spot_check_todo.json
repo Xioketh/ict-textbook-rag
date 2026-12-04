@@ -1,0 +1,30 @@
+{
+  "from": "Phase 6 failure analysis (Cells 2–3)",
+  "test_set_sha": "6b794fc91e7a",
+  "items": [
+    {
+      "id": "E-10",
+      "change": "expected_pages [35, 36] → [36]",
+      "why": "p35 holds no answer content (Phase 4); the correct answer cites only p36 (cite_hit 0 in Part B)."
+    },
+    {
+      "id": "E-18",
+      "change": "drop KF2 'before GUIs' and remove it from expected_answer",
+      "why": "Question asks what the CLI is and how it was used for messaging, not WHEN. KF2 ('before GUIs') is history padding; prompt rule 6 = answer only what was asked. Fix: drop KF2, trim the answer."
+    },
+    {
+      "id": "M-05",
+      "change": "question: 'What physical disadvantages did older CRT monitors have…' → 'What disadvantages did older CRT monitors have compared with LCD and LED monitors…' (keeps all 3 key facts)",
+      "why": "Question asks for PHYSICAL disadvantages; KF1 (uses more electricity) is not physical, so the answer followed the question. Explains why M-05 flipped between runs in Phase 5. Fix: question 'physical disadvantages' → 'disadvantages compared with LCD and LED monitors'."
+    },
+    {
+      "id": "O-06",
+      "change": "mentioned_not_covered: accept refusal OR a partial answer with a caveat (add a 'policy' field)",
+      "why": "Prompt v3 answers 'for loop in Python' with Scratch repetition + 'Python not covered' — grounded and helpful (Cells 9–10)."
+    }
+  ],
+  "also_review": [
+    "guardrail_dev G-46, G-52: regex evidence weak (p5 peripheral list, p48 sensors) — confirm in-syllabus",
+    "guardrail_dev + guardrail_stress: all items review = pending_human"
+  ]
+}
