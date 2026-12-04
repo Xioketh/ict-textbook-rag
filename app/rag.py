@@ -10,23 +10,24 @@ from pydantic import BaseModel, ValidationError
 
 from app.config import settings
 from app.db import pool
+from typing import Literal
 
 log = logging.getLogger("uvicorn.error")
 client = genai.Client(api_key=settings.gemini_api_key.get_secret_value())
 
-SYSTEM_PROMPT = (Path(__file__).parent / "prompts" / "system_v3.txt").read_text(encoding="utf-8")
+SYSTEM_PROMPT = (Path(__file__).parent / "prompts" / "system_v4.txt").read_text(encoding="utf-8")
 REFUSAL = "This question is not covered in the Grade 9 ICT textbook, so I can't answer it."
 
 CITE_RX = re.compile(r"\([^()]*\bpage\b[^()]*\)", re.I)
-_VERBS = r"cover|mention|explain|describe|discuss|give|include|teach|state|define|specify|say|provide|compare|name|list"
-CAVEAT_RX = re.compile(
-    r"not\s+(?:covered|mentioned|explained|described|discussed|given|included|taught|stated|defined|specified)"
-    r"\s+in\s+the\s+(?:grade\s*9\s+ict\s+)?text\s?book"
-    rf"|text\s?book\s+(?:does\s+not|doesn't|did\s+not|do\s+not)\s+(?:{_VERBS})"
-    r"|text\s?book\s+(?:only|just)\s+(?:includes|shows|uses|gives|mentions)"
-    r"|\bit\s+(?:does\s+not|doesn't)\s+(?:cover|teach)\b",
-    re.I,
-)
+# _VERBS = r"cover|mention|explain|describe|discuss|give|include|teach|state|define|specify|say|provide|compare|name|list"
+# CAVEAT_RX = re.compile(
+#     r"not\s+(?:covered|mentioned|explained|described|discussed|given|included|taught|stated|defined|specified)"
+#     r"\s+in\s+the\s+(?:grade\s*9\s+ict\s+)?text\s?book"
+#     rf"|text\s?book\s+(?:does\s+not|doesn't|did\s+not|do\s+not)\s+(?:{_VERBS})"
+#     r"|text\s?book\s+(?:only|just)\s+(?:includes|shows|uses|gives|mentions)"
+#     r"|\bit\s+(?:does\s+not|doesn't)\s+(?:cover|teach)\b",
+#     re.I,
+# )
 
 
 class Citation(BaseModel):
@@ -35,7 +36,7 @@ class Citation(BaseModel):
 
 
 class RagAnswer(BaseModel):
-    refused: bool
+    coverage: Literal["full", "partial", "none"]
     answer: str
     citations: list[Citation]
 
@@ -91,8 +92,8 @@ def build_context(hits):
 
 def finalize(out: RagAnswer) -> str:
     """Strip citations the LLM wrote in the text, then append them from the JSON list."""
-    if out.refused:
-        return out.answer
+    if out.coverage == "none":
+        return REFUSAL
     text = CITE_RX.sub("", out.answer)
     text = re.sub(r"\s+([.,;:])", r"\1", text)
     text = re.sub(r"\s{2,}", " ", text).strip()
@@ -126,16 +127,13 @@ def ask(question: str) -> dict:
     served_model = None
 
     if gated:
-        out = RagAnswer(refused=True, answer=REFUSAL, citations=[])
+        out = RagAnswer(coverage="none", answer=REFUSAL, citations=[])
     else:
         out, served_model = generate(question, hits)
 
     answer = finalize(out)
-    if out.refused:
-        coverage, cites = "none", []
-    else:
-        coverage = "partial" if CAVEAT_RX.search(answer) else "full"
-        cites = sorted({(c.lesson, c.page) for c in out.citations})
+    coverage = out.coverage
+    cites = [] if coverage == "none" else sorted({(c.lesson, c.page) for c in out.citations})
 
     valid = {(h["lesson_number"], p) for h in hits for p in h["pages"]}
     if bad := [c for c in cites if c not in valid]:
