@@ -4,15 +4,12 @@ import argparse
 from datetime import datetime
 import hashlib
 import json
-import re
 from pathlib import Path
 from typing import Literal
 
 from google.genai import types
 from pydantic import BaseModel
 
-from app import rag
-from app.config import settings
 from app import rag
 from app.config import settings
 from scripts.gate import report
