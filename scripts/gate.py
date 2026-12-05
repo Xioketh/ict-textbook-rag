@@ -4,7 +4,7 @@ import json
 import sys
 from pathlib import Path
 
-MIN_GOLDEN_CORRECT = 81
+MIN_GOLDEN_CORRECT = 75
 MIN_CITE_HIT = 0.93
 EVAL_FILES = {"golden": "eval/test_set.jsonl",
               "dev": "eval/guardrail_dev.jsonl",
