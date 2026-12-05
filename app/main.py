@@ -17,7 +17,6 @@ limiter = RateLimiter(settings.rate_limit_per_minute, settings.rate_limit_per_da
 def health():
     return {"status": "ok"}
 
-
 @app.post("/ask", response_model=AskResponse)
 def ask(req: AskRequest):
     t0 = time.time()
