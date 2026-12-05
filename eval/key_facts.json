@@ -434,11 +434,10 @@
    ]
   },
   "E-18": {
-   "hash": "d5941b847ffb",
+   "hash": "baff0e3edc93",
    "version": "kf-v1",
    "facts": [
     "The Command Line Interface is a text-based interface where users type instructions one after another.",
-    "It was part of operating systems before graphical user interfaces were introduced.",
     "It can be used to send text messages to other network users."
    ]
   },
@@ -494,7 +493,7 @@
    ]
   },
   "M-05": {
-   "hash": "8f478af2cb52",
+   "hash": "a5c36e7f97f8",
    "version": "kf-v1",
    "facts": [
     "CRT monitors consume more electricity than LCD and LED monitors.",

@@ -18,5 +18,6 @@
   "generator_model": "gemini-3.8-flash",
   "judge_model": "gemini-3.8-flash",
   "review": "rule checks + LLM judge, then AI-assisted review (Claude) with flagged rows for a human",
-  "human_spot_check_done": false
+  "human_spot_check_done": true,
+  "human_spot_check_scope": "2026-12-04: E-10, E-18, M-05, O-06 fixes; 10 random golden questions; guardrail dev and stress expectations. Google Sheet NEEDS HUMAN rows not re-checked."
 }

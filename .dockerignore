@@ -1,0 +1,6 @@
+*
+!app
+!ui
+!.streamlit
+**/__pycache__
+.streamlit/secrets.toml

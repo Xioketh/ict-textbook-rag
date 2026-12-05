@@ -1,0 +1,13 @@
+{
+  "label": "p8-v4",
+  "run_id": "eval-23e80733-20261204-174723",
+  "created": "2026-12-05T03:06:45+00:00",
+  "test_set_sha": "b4448425ee41",
+  "prompt_version": "v4",
+  "e2e_strict": 0.9625,
+  "cite_hit": 0.9571428571428572,
+  "oos_refusal": 1.0,
+  "false_refusal": 0.0,
+  "guard_dev_pass": "46/46",
+  "guard_stress_pass": "13/13"
+}
