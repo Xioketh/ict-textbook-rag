@@ -103,6 +103,7 @@ def finalize(out: RagAnswer) -> str:
 
 def generate(question: str, hits: list[dict], max_attempts=2):
     prompt = f"Textbook excerpts:\n\n{build_context(hits)}\n\nStudent question: {question}"
+    usage = {"input_tokens": 0, "output_tokens": 0, "thinking_tokens": 0}
     for attempt in range(1, max_attempts + 1):
         resp = with_retry(
             client.models.generate_content,
@@ -112,8 +113,12 @@ def generate(question: str, hits: list[dict], max_attempts=2):
                 system_instruction=SYSTEM_PROMPT, response_mime_type="application/json"
             ),
         )
+        if meta := resp.usage_metadata:
+            usage["input_tokens"] += meta.prompt_token_count or 0
+            usage["output_tokens"] += meta.candidates_token_count or 0
+            usage["thinking_tokens"] += meta.thoughts_token_count or 0
         try:
-            return RagAnswer.model_validate_json(resp.text), str(resp.model_version)
+            return RagAnswer.model_validate_json(resp.text), str(resp.model_version), usage
         except ValidationError:
             if attempt == max_attempts:
                 raise
@@ -122,14 +127,17 @@ def generate(question: str, hits: list[dict], max_attempts=2):
 def ask(question: str) -> dict:
     t0 = time.time()
     hits = retrieve(question)
+    t_retrieved = time.time()
     top1 = float(hits[0]["similarity"]) if hits else 0.0
     gated = top1 < settings.gate_threshold
     served_model = None
+    usage = {"input_tokens": 0, "output_tokens": 0, "thinking_tokens": 0}
 
     if gated:
         out = RagAnswer(coverage="none", answer=REFUSAL, citations=[])
     else:
-        out, served_model = generate(question, hits)
+        out, served_model, usage = generate(question, hits)
+    t_generated = time.time()
 
     answer = finalize(out)
     coverage = out.coverage
@@ -138,8 +146,6 @@ def ask(question: str) -> dict:
     valid = {(h["lesson_number"], p) for h in hits for p in h["pages"]}
     if bad := [c for c in cites if c not in valid]:
         log.warning("Citations not in retrieved chunks: %s", bad)
-    log.info("top1=%.3f gated=%s coverage=%s model=%s %.1fs",
-             top1, gated, coverage, served_model, time.time() - t0)
 
     return {
         "answer": answer,
@@ -148,4 +154,7 @@ def ask(question: str) -> dict:
         "served_model": served_model,
         "top1": top1,
         "gated": gated,
+        "retrieval_ms": round((t_retrieved - t0) * 1000),
+        "generate_ms": round((t_generated - t_retrieved) * 1000),
+        **usage,
     }
