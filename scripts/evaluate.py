@@ -1,3 +1,5 @@
+import re
+import sys
 import argparse
 from datetime import datetime
 import hashlib
@@ -11,6 +13,9 @@ from pydantic import BaseModel
 
 from app import rag
 from app.config import settings
+from app import rag
+from app.config import settings
+from scripts.gate import report
 
 
 class FactCheck(BaseModel):
@@ -109,13 +114,5 @@ with out_path.open("a", encoding="utf-8") as f:
         print(q["id"], r["coverage"], "ok" if ok else "FAIL", row.get("verdict", ""))
 
 rows = list(done.values())
-for name in ("golden", "dev", "stress"):
-    s = [r for r in rows if r["set"] == name]
-    print(f"{name} policy: {sum(r['policy_pass'] for r in s)}/{len(s)} | "
-          f"failed: {[r['id'] for r in s if not r['policy_pass']]}")
-ins = [r for r in rows if "verdict" in r]
-oos_ok = sum(r["policy_pass"] for r in rows if r["set"] == "golden" and "verdict" not in r)
-print(f"golden correct: {sum(r['verdict'] == 'correct' for r in ins) + oos_ok}/80")
-print(f"cite_hit: {sum(r['cite_hit'] for r in ins) / len(ins):.3f}")
-print(f"false refusals: {[r['id'] for r in ins if r['coverage'] == 'none']}")
 print(f"partial answers (read these): {[r['id'] for r in rows if r['coverage'] == 'partial']}")
+sys.exit(report(rows))
