@@ -322,7 +322,7 @@ resource "google_monitoring_alert_policy" "api_errors" {
   combiner              = "OR"
   display_name          = "rag-api errors"
   enabled               = true
-    notification_channels = [google_monitoring_notification_channel.email.name]
+  notification_channels = [google_monitoring_notification_channel.email.name]
   project               = "ict-textbook-rag-kr"
   severity              = null
   user_labels           = {}

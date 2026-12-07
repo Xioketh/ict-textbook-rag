@@ -43,7 +43,7 @@ resource "google_cloud_run_v2_service" "rag_api" {
         }
       }
 
-    resources {
+      resources {
         limits = {
           cpu    = "1"
           memory = "512Mi"
