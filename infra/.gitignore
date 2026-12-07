@@ -1,0 +1,8 @@
+# Terraform local files: never commit these
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+tfplan
+crash.log
+*.tfvars
