@@ -363,7 +363,7 @@ resource "google_monitoring_alert_policy" "ui_uptime_failing" {
   combiner              = "OR"
   display_name          = "rag-ui-health uptime failure"
   enabled               = true
-  notification_channels = []
+  notification_channels = [google_monitoring_notification_channel.email.name]
   project               = "ict-textbook-rag-kr"
   severity              = null
   user_labels           = {}
