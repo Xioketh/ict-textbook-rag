@@ -76,6 +76,34 @@ The deployed app is monitored with Google Cloud Logging and Monitoring.
 
 **Privacy:** question text is logged to help improve the app, and the UI tells visitors so.
 
+## Infrastructure as code (Terraform)
+
+The Google Cloud setup is described in Terraform in the [`infra/`](infra/) folder. The app was built first with `gcloud`, so the existing resources were **imported** into Terraform, and a plan now shows no changes.
+
+**Managed by Terraform**
+- Service accounts `rag-api` and `rag-ui`
+- Artifact Registry repository
+- Secret Manager secrets (names and access only, never the values)
+- Cloud Run services `rag-api` (private) and `rag-ui` (public) and who may call them
+- Monitoring: five log-based metrics, the email notification channel, the uptime check, three alert policies and the dashboard
+
+**Not managed by Terraform**
+- Container images: they are deployed with `gcloud`, so Terraform ignores the image tag.
+- Secret values, the Supabase database, and the billing budget and spend caps.
+
+**Safety**
+- The state file stays on my computer and is never committed (`.gitignore`), and the alert email address is kept in an ignored `terraform.tfvars`.
+- Every `plan` is read before `apply`. Services have `deletion_protection` turned on.
+
+**Run it**
+```
+gcloud auth application-default login
+cd infra
+terraform init
+terraform plan
+```
+Create `infra/terraform.tfvars` first with `alert_email = "you@example.com"`.
+
 ## Evaluation method
 
 - **Main set:** 80 questions (40 factual, 20 explain, 10 multi-section, 10 out-of-syllabus).
