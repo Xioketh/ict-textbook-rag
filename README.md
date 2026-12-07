@@ -5,7 +5,7 @@ A question-answering assistant for the Sri Lankan Grade 9 ICT textbook (English 
 The focus of the project is **evaluation**: every change was measured against a fixed question set before it was kept.
 
 **Live demo:** https://rag-ui-470567302584.asia-northeast1.run.app
-(The demo is rate limited, and the first request may be slow while the service starts.)
+(The demo is rate limited, and the first request may be slow while the service starts. Questions are logged.)
 
 | Answer with citations | Off-topic refusal |
 |---|---|
@@ -62,6 +62,20 @@ Prompt changes and a test set correction came after the table above, so these nu
 - **Page-level hit rate can mislead.** The right page can be retrieved while the needed passage is not.
 - **The similarity gate saves cost, not accuracy.** The prompt alone refused the same questions.
 
+## Monitoring
+
+The deployed app is monitored with Google Cloud Logging and Monitoring.
+
+- **Structured logs:** the API writes one JSON line per question with the outcome (answered, refused, rate limited, error), coverage, latency split into search and generation, token counts (including thinking tokens) and the served model. Answer text is not logged.
+- **Log-based metrics:** counters for refusals, errors and rate-limit hits, and distributions for answer latency and thinking tokens.
+- **Dashboard:** one page with server health (requests, latency, instances, memory) next to AI behaviour (refusals, errors, latency, tokens).
+- **Alerts:** email alerts for API errors, slow answers and a failing uptime check on the public UI.
+- **Cost safety:** spend caps on Cloud Run and the Gemini API, plus a budget alert.
+
+![Monitoring dashboard](docs/images/dashboard.png)
+
+**Privacy:** question text is logged to help improve the app, and the UI tells visitors so.
+
 ## Evaluation method
 
 - **Main set:** 80 questions (40 factual, 20 explain, 10 multi-section, 10 out-of-syllabus).
@@ -109,7 +123,7 @@ python -m scripts.evaluate
 
 ## Tech stack
 
-Python, FastAPI, Streamlit, Gemini, Supabase (Postgres + pgvector), Ragas, Docker, Google Cloud Run, GitHub Actions.
+Python, FastAPI, Streamlit, Gemini, Supabase (Postgres + pgvector), Ragas, Docker, Google Cloud Run, Cloud Logging and Monitoring, GitHub Actions.
 
 ## Next
 
